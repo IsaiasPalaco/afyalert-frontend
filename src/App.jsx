@@ -29,12 +29,12 @@ function App() {
       const result = await res.json();
       
       if (result.error) {
-        alert(`Error: ${result.message}`);
+        alert(`Erro: ${result.message}`);
       } else {
         setData(result);
       }
     } catch (err) {
-      alert("❌ Connection error while fetching data.");
+      alert("❌ Erro de conexão ao procurar dados.");
     }
     setLoading(false);
   };
@@ -47,13 +47,13 @@ function App() {
       const result = await res.json();
 
       if (result.error) {
-        alert(`❌ Error: ${result.message}`);
+        alert(`❌ Erro: ${result.message}`);
         return;
       }
 
-      alert("✅ SMS alert sent successfully!");
+      alert("✅ Alerta de SMS enviado com sucesso!");
     } catch (err) {
-      alert("❌ Network error while sending alert.");
+      alert("❌ Erro de rede ao enviar o alerta.");
     }
   };
 
@@ -70,9 +70,9 @@ function App() {
           </div>
           <div>
             <h1 className="text-2xl font-black tracking-tighter leading-tight">
-              Afya<span className="text-blue-600">Lert</span>
+              Moyo<span className="text-blue-600">Alert</span>
             </h1>
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] leading-none">Climate & Health System</p>
+            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] leading-none">Sistema de Clima e Saúde</p>
           </div>
         </div>
         
@@ -83,7 +83,7 @@ function App() {
           <span className={`w-2 h-2 rounded-full animate-pulse ${
             isOffline ? "bg-red-500" : "bg-green-500"
           }`}></span>
-          {isOffline ? "SYSTEM OFFLINE" : "SYSTEM ONLINE"}
+          {isOffline ? "SISTEMA OFFLINE" : "SISTEMA ONLINE"}
         </div>
       </header>
 
@@ -94,7 +94,7 @@ function App() {
         }`}>
           <input
             type="text"
-            placeholder={isOffline ? "Waiting for connection..." : "Search for a city..."}
+            placeholder={isOffline ? "A aguardar conexão..." : "Pesquise por uma cidade..."}
             className="w-full flex-1 p-4 bg-transparent border-none focus:ring-0 text-slate-700 font-semibold"
             value={city}
             onChange={(e) => setCity(e.target.value)}
@@ -105,7 +105,7 @@ function App() {
             disabled={isOffline}
             className="w-full sm:w-auto bg-blue-600 text-white px-8 py-3.5 rounded-xl hover:bg-blue-700 transition-all font-bold active:scale-95 shrink-0"
           >
-            Search
+            Pesquisar
           </button>
         </div>
       </section>
@@ -129,8 +129,8 @@ function App() {
                   <span className="font-bold text-blue-600 text-base md:text-lg">{data.temperature}°C</span>
                 </div>
                 <div className="flex justify-between items-center bg-slate-50 p-3 rounded-xl border border-slate-100">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase">Rain</span>
-                  <span className="font-bold text-slate-700">{data.rain ? "Yes" : "No"}</span>
+                  <span className="text-[10px] font-bold text-slate-400 uppercase">Chuva</span>
+                  <span className="font-bold text-slate-700">{data.rain ? "Sim" : "Não"}</span>
                 </div>
               </div>
             </div>
@@ -140,7 +140,7 @@ function App() {
               disabled={isOffline}
               className="w-full bg-white text-red-600 py-4 md:py-5 rounded-[1.5rem] md:rounded-[2rem] font-black border-2 border-red-200 hover:bg-red-600 hover:text-white transition-all shadow-lg active:scale-95 text-sm md:text-base disabled:opacity-50"
             >
-              SEND ALERT SMS
+              ENVIAR ALERTA POR SMS
             </button>
           </div>
 
@@ -149,7 +149,7 @@ function App() {
             <div className={`px-6 py-4 md:px-8 md:py-6 border-b-2 flex flex-col sm:flex-row justify-between items-center gap-4 ${
               data.risks.includes("NONE") ? "bg-emerald-50 border-emerald-100" : data.risks.length === 1 ? "bg-amber-50 border-amber-100" : "bg-rose-50 border-rose-100"
             }`}>
-               <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">Analysis Results</span>
+               <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">Resultados da Análise</span>
                <div className="flex gap-1">
                   {[1, 2, 3].map(i => (
                     <div key={i} className={`h-1.5 w-6 rounded-full ${i <= (data.risks.includes("NONE") ? 1 : data.risks.length === 1 ? 2 : 3) ? (data.risks.includes("NONE") ? "bg-emerald-500" : data.risks.length === 1 ? "bg-amber-500" : "bg-rose-500") : "bg-slate-200"}`}></div>
@@ -161,12 +161,12 @@ function App() {
               <h3 className={`text-4xl md:text-5xl font-black mb-8 md:mb-10 leading-tight ${
                 data.risks.includes("NONE") ? "text-emerald-600" : data.risks.length === 1 ? "text-amber-500" : "text-rose-600"
               }`}>
-                {data.risks.includes("NONE") ? "Low Risk" : data.risks.length === 1 ? "Medium Risk" : "High Risk"}
+                {data.risks.includes("NONE") ? "Risco Baixo" : data.risks.length === 1 ? "Risco Médio" : "Risco Alto"}
               </h3>
 
               <div className="space-y-8 md:space-y-10">
                 <div>
-                  <h4 className="text-[10px] font-black text-slate-400 uppercase mb-4 tracking-widest underline decoration-slate-200 underline-offset-8">Possible Risks</h4>
+                  <h4 className="text-[10px] font-black text-slate-400 uppercase mb-4 tracking-widest underline decoration-slate-200 underline-offset-8">Riscos Possíveis</h4>
                   <div className="flex flex-wrap gap-2 md:gap-3">
                     {data.risks.map((r, i) => (
                       <span key={i} className="px-4 py-2 bg-white border-2 border-slate-100 rounded-xl text-xs md:text-sm font-bold text-slate-700 shadow-sm">
@@ -177,7 +177,7 @@ function App() {
                 </div>
 
                 <div className="bg-slate-50 p-5 md:p-6 rounded-2xl md:rounded-3xl border-2 border-dashed border-slate-200">
-                  <h4 className="text-[10px] font-black text-blue-500 uppercase mb-4 tracking-widest">Suggested Advice</h4>
+                  <h4 className="text-[10px] font-black text-blue-500 uppercase mb-4 tracking-widest">Conselhos Sugeridos</h4>
                   <div className="space-y-3 md:space-y-4">
                     {data.messages.map((m, i) => (
                       <div key={i} className="flex gap-3">
@@ -198,7 +198,7 @@ function App() {
         <div className="fixed inset-0 bg-slate-900/10 backdrop-blur-md flex items-center justify-center z-50 p-6">
           <div className="bg-white p-6 md:p-8 rounded-2xl md:rounded-3xl border-2 border-slate-200 shadow-2xl flex flex-col items-center">
             <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-4"></div>
-            <p className="text-slate-800 font-black text-xs uppercase tracking-widest">Loading Data...</p>
+            <p className="text-slate-800 font-black text-xs uppercase tracking-widest">A carregar dados...</p>
           </div>
         </div>
       )}
